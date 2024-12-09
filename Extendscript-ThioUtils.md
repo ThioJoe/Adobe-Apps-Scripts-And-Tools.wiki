@@ -1,3 +1,5 @@
+Extendscript external libraries allow adding native javascript methods, functions, etc that can be used with Extendscript. I've created my own to add various functionality that wasn't built into extendscript. Currently there's just one method for playing a system error sound but I'll add more to it over time.
+
 ## How to Use
 
 1. Get the latest `ThioUtils.dll` from the Releases page of this repo
