@@ -2,29 +2,36 @@ Extendscript external libraries allow adding native javascript methods, function
 
 ## How to Use
 
-1. Get the latest `ThioUtils.dll` from the Releases page of this repo
-2. Load in your Extendscript script. For example:
-```javascript
-// Define full path to the dll file
-var libFilename = "ThioUtils.dll";
-var libPath = File($.fileName).parent.fsName + "/" + libFilename; // Assumes the dll is in the same path as the current script
-// Load library into thioUtils object
-var thioUtils = new ExternalObject("lib:" + libPath);
-```
+**1.** Get the latest `ThioUtils.dll` from the Releases page of this repo, and the wrapper script [ThioUtils.jsx](https://github.com/ThioJoe/Adobe-Apps-Scripts-And-Tools/blob/main/Scripts/ThioUtils.jsx), and put them in the same folder.
 
-3. Use the methods like you would any other, such as:
+**2.** Include the wrapper script in your own extendscript script. Or if you are using `Utils.jsx` for Premiere Pro, that will automatically include it already.
+
+   #### Example:
+   ```javascript
+   #include "C:\\Whatever\\Path\\ThioUtils.jsx";
+   ```
+
+
+**3.** After that, a new object called `ThioUtils` will be available such as:
 ```javascript
 // Play system error sound
-thioUtils.systemBeep();
-```
-
-4. Optional: Unload the library. Though it's really lightweight so you probably don't need to bother. Especially if you'll repeatedly be using it.
-```javascript
-thioUtils.unload()
+ThioUtils.systemBeep();
+// Play a specific sound from the Windows Media folder:
+ThioUtils.playSoundAlias("Windows Information Bar.wav")
+// Copy a string to the clipboard
+ThioUtils.copyTextToClipboard(whateverStringVariable)
 ```
 
 ## Currently available methods
 
-- ### systemBeep()
+- ### `ThioUtils.systemBeep(uint)`
   - Plays the standard windows error sound. Useful if you want to indicate an error / failure without popping up a message box.
-  - Useful if you want to 
+  - It takes a `uint` parameter to specify one of the default sounds like `0x00000000` for Default OK, `0x00000010` for Default Error
+     - The wrapper script will use 0 as default if no parameter is provided
+  - It supports any that are defined [here](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messagebeep) but many are the same:
+
+- ### `ThioUtils.playSoundAlias(string)`
+  - Plays a system sound by alias or filename within the `C:\Windows\Media` folder
+
+- ### `ThioUtils.copyTextToClipboard(string)`
+  - Copies an inputted string into the windows clipboard
