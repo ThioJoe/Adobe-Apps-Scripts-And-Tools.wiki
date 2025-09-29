@@ -4,7 +4,7 @@ Extendscript external libraries allow adding native javascript methods, function
 
 **1.** Get the latest `ThioUtils.dll` from the Releases page of this repo, and the wrapper script [ThioUtils.jsx](https://github.com/ThioJoe/Adobe-Apps-Scripts-And-Tools/blob/main/Scripts/ThioUtils.jsx), and put them in the same folder.
 
-**2.** Include the wrapper script in your own extendscript script. Or if you are using `Utils.jsx` for Premiere Pro, that will automatically include it already.
+**2.** Include the wrapper script in your own extendscript script. Or if you are using `ThioUtils.jsx` for Premiere Pro, that will automatically include it already.
 
    #### Example:
    ```javascript
