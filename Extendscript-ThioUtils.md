@@ -8,30 +8,30 @@ Extendscript external libraries allow adding native javascript methods, function
 
    #### Example:
    ```javascript
-   #include "C:\\Whatever\\Path\\ThioUtils.jsx";
+   #include "C:\\Whatever\\Path\\ThioUtilsLib.jsx";
    ```
 
 
 **3.** After that, a new object called `ThioUtils` will be available such as:
 ```javascript
 // Play system error sound
-ThioUtils.systemBeep();
+ThioUtilsLib.systemBeep();
 // Play a specific sound from the Windows Media folder:
-ThioUtils.playSoundAlias("Windows Information Bar.wav")
+ThioUtilsLib.playSoundAlias("Windows Information Bar.wav")
 // Copy a string to the clipboard
-ThioUtils.copyTextToClipboard(whateverStringVariable)
+ThioUtilsLib.copyTextToClipboard(whateverStringVariable)
 ```
 
 ## Currently available methods
 
-- ### `ThioUtils.systemBeep(uint)`
+- ### `ThioUtilsLib.systemBeep(uint)`
   - Plays the standard windows error sound. Useful if you want to indicate an error / failure without popping up a message box.
   - It takes a `uint` parameter to specify one of the default sounds like `0x00000000` for Default OK, `0x00000010` for Default Error
      - The wrapper script will use 0 as default if no parameter is provided
   - It supports any that are defined [here](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messagebeep) but many are the same:
 
-- ### `ThioUtils.playSoundAlias(string)`
+- ### `ThioUtilsLib.playSoundAlias(string)`
   - Plays a system sound by alias or filename within the `C:\Windows\Media` folder
 
-- ### `ThioUtils.copyTextToClipboard(string)`
+- ### `ThioUtilsLib.copyTextToClipboard(string)`
   - Copies an inputted string into the windows clipboard
