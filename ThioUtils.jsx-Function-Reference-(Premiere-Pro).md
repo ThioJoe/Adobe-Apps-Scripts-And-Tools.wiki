@@ -1,5 +1,3 @@
-# ThioUtils.jsx - Function Reference
-
 This is a reference for all available functions in the `ThioUtils.jsx` library. Functions are organized into categories for easier access. For example, to call `getTopTrackItemAtPlayhead`, you can use either the direct `ThioUtils.getTopTrackItemAtPlayhead()` or the categorized `ThioUtils.clips.getTopTrackItemAtPlayhead()`.
 
 I'll try to keep this up to date but create an issue post if you notice any inconsistencies with the latest version of the script.
